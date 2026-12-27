@@ -1,0 +1,37 @@
+[project]
+name = "raffle-draw"
+version = "0.1.0"
+description = "A small command line raffle draw"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "bandit==1.9.4",
+    "pip-audit==2.10.1",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["raffle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=raffle --cov-branch --cov-report=term-missing --cov-fail-under=90"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PTH", "PLW"]
+
+[tool.mypy]
+packages = ["raffle"]
+strict = true
