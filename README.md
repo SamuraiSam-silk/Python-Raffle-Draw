@@ -25,6 +25,3 @@ mypy
 bandit -r raffle               # Security
 pip-audit --skip-editable
 ```
-
-GitHub Actions runs the same commands on every push and pull request.
-The three builds are in `.github/workflows`.
